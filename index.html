@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AZ Supplier">
+<meta name="theme-color" content="#1a1d24">
+<title>A Zeta Gomma — Supplier Visit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e8734a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='16' font-weight='bold' fill='white'>AZ</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg-base:#13151a;--bg-surface:#1a1d24;--bg-card:#1f222a;--bg-card-hover:#252830;--bg-elevated:#282b34;--bg-input:#1a1d24;--accent:#e8734a;--accent-light:#f0895e;--accent-glow:rgba(232,115,74,.15);--accent-glow-strong:rgba(232,115,74,.25);--green:#4ade80;--blue:#60a5fa;--text-primary:#f0f0f2;--text-secondary:#9ca0ab;--text-muted:#5c6070;--border:rgba(255,255,255,.06);--border-light:rgba(255,255,255,.04);--radius-xl:20px;--radius-lg:16px;--radius-md:12px;--radius-sm:8px;--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;--shadow-card:0 2px 12px rgba(0,0,0,.3);--shadow-glow:0 0 20px rgba(232,115,74,.12)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg-base)}
+body{font-family:var(--font);background:var(--bg-base);color:var(--text-primary);min-height:100vh;min-height:-webkit-fill-available;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+.app-header{background:rgba(26,29,36,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:40px;height:40px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--accent),#d4623c);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;box-shadow:var(--shadow-glow);letter-spacing:-.5px}
+.logo-text{font-weight:800;font-size:17px;letter-spacing:-.3px}.logo-sub{font-size:11px;color:var(--text-muted);font-weight:500}
+.btn{padding:10px 20px;border-radius:var(--radius-sm);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:-.2px}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#d4623c);color:#fff;box-shadow:0 4px 16px rgba(232,115,74,.35)}.btn-accent:active{transform:scale(.97)}
+.btn-surface{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border)}.btn-surface:active{background:var(--bg-card-hover)}
+.btn-outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text-secondary);border:1px solid var(--border)}.btn-ghost:active{background:rgba(255,255,255,.08)}
+.btn-sm{padding:8px 14px;font-size:12px}
+.btn-danger{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.content{max-width:760px;margin:0 auto;padding:20px 16px 110px}
+.card{background:var(--bg-card);border-radius:var(--radius-xl);padding:24px 20px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow-card);animation:slideUp .35s cubic-bezier(.22,.61,.36,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-title{font-size:16px;font-weight:800;color:var(--text-primary);margin-bottom:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.card-title-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:16px}
+.input-group{margin-bottom:14px}
+.input-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.input-field{width:100%;padding:12px 16px;border-radius:var(--radius-md);border:1.5px solid var(--border);font-size:14px;font-family:var(--font);font-weight:500;background:var(--bg-input);color:var(--text-primary);outline:none;transition:all .2s;-webkit-appearance:none}
+.input-field::placeholder{color:var(--text-muted)}.input-field:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+textarea.input-field{resize:vertical;min-height:90px;line-height:1.5}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.input-grid{grid-template-columns:1fr}}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-surface);border:1.5px solid var(--border);cursor:pointer;transition:all .15s;font-size:13px;font-weight:600;color:var(--text-secondary);-webkit-user-select:none;user-select:none}
+.check-item.active{background:var(--accent-glow);border-color:rgba(232,115,74,.5);color:var(--accent-light)}
+.check-item input[type="checkbox"]{accent-color:var(--accent);width:16px;height:16px;border-radius:4px}
+.steps-bar{display:flex;align-items:center;gap:4px;margin-bottom:24px;padding:14px 16px;background:var(--bg-card);border-radius:var(--radius-xl);border:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.step-pill{padding:8px 16px;border-radius:50px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .2s;flex-shrink:0;letter-spacing:-.2px}
+.step-pill.active{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(232,115,74,.4)}
+.step-pill.done{background:var(--accent-glow);color:var(--accent-light)}
+.step-pill.pending{background:transparent;color:var(--text-muted)}
+.dim-row{margin-bottom:14px}.dim-label{font-size:12px;color:var(--text-secondary);margin-bottom:6px;font-weight:600}
+.dim-inputs{display:flex;gap:6px;flex-wrap:wrap}.dim-cell{flex:1;min-width:65px}
+.dim-cell-label{font-size:10px;color:var(--text-muted);text-align:center;margin-bottom:3px;font-weight:600}
+.dim-input{width:100%;padding:8px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-size:13px;font-weight:600;text-align:center;font-family:var(--font);background:var(--bg-input);color:var(--text-primary);outline:none;-webkit-appearance:none}
+.dim-input::placeholder{color:var(--text-muted)}.dim-input:focus{border-color:var(--accent)}
+.nav-footer{position:fixed;bottom:0;left:0;right:0;background:rgba(26,29,36,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.visit-card{background:var(--bg-card);border-radius:var(--radius-xl);padding:20px;margin-bottom:12px;border:1px solid var(--border);box-shadow:var(--shadow-card);animation:slideUp .35s cubic-bezier(.22,.61,.36,1)}
+.visit-name{font-weight:800;font-size:17px;letter-spacing:-.3px}.visit-meta{font-size:12px;color:var(--text-muted);margin-top:5px;font-weight:500}
+.visit-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.empty{text-align:center;padding:80px 24px}.empty-icon{font-size:56px;margin-bottom:16px;opacity:.3}
+.empty-title{font-size:20px;font-weight:800;color:var(--text-secondary);letter-spacing:-.3px}
+.empty-sub{font-size:14px;color:var(--text-muted);margin-top:8px;font-weight:500}
+.rating-btn{width:48px;height:48px;border-radius:var(--radius-md);border:none;font-size:22px;cursor:pointer;transition:all .15s}
+.rating-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(232,115,74,.3)}
+.rating-btn.inactive{background:rgba(255,255,255,.04);color:var(--text-muted)}.rating-btn:active{transform:scale(.92)}
+.loc-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.loc-btn{padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elevated);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:6px;transition:all .15s;color:var(--text-secondary)}.loc-btn:active{transform:scale(.97)}
+.loc-btn.maps{background:linear-gradient(135deg,#4285f4,#3b78e7);color:#fff;border:none;box-shadow:0 2px 8px rgba(66,133,244,.3)}
+.loc-preview{border-radius:var(--radius-md);overflow:hidden;margin-top:12px;border:1px solid var(--border)}
+.loc-preview iframe{width:100%;height:200px;border:none;display:block;filter:brightness(.85) contrast(1.1)}
+.gps-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green);margin-top:8px;font-weight:600}
+.gps-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.section-label{font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:10px;margin-top:16px;display:flex;align-items:center;gap:6px}.section-label:first-child{margin-top:0}
+.report{animation:slideUp .35s ease}
+.report-header{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 20px;background:var(--bg-card);border-radius:var(--radius-xl);border:1px solid var(--border);margin-bottom:16px}
+.report h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px;margin-bottom:16px}
+.report h2{font-size:15px;font-weight:800;color:var(--accent);margin:24px 0 12px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.report h2::after{content:'';flex:1;height:1px;background:var(--border)}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:500px){.report-grid{grid-template-columns:1fr}}
+.report-item{padding:14px 16px;background:var(--bg-surface);border-radius:var(--radius-md);border:1px solid var(--border)}
+.report-item-label{font-size:10px;text-transform:uppercase;color:var(--text-muted);letter-spacing:.8px;font-weight:700}
+.report-item-value{font-size:15px;font-weight:700;color:var(--text-primary);margin-top:3px}
+.tag{display:inline-block;padding:6px 14px;border-radius:50px;background:var(--accent-glow);color:var(--accent-light);font-size:12px;font-weight:700;margin:3px;border:1px solid rgba(232,115,74,.2)}
+.notes-box{padding:18px;background:var(--bg-surface);border-left:3px solid var(--accent);border-radius:0 var(--radius-md) var(--radius-md) 0;margin:16px 0}
+@media print{.app-header,.nav-footer,.no-print{display:none!important}body,html{background:#fff;color:#222}.content{padding:0;max-width:100%}.card,.report-header,.visit-card{background:#fff;box-shadow:none;border:1px solid #ddd}.report h1{-webkit-text-fill-color:var(--accent)}.report-item{background:#f8f8f8;border:1px solid #ddd}.tag{background:#fef3ee;color:#c84632;border:1px solid #eee}.notes-box{background:#fffaf5}.input-field,.dim-input{background:#fff;color:#222;border-color:#ddd}}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 0%,rgba(232,115,74,.04) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(96,165,250,.03) 0%,transparent 60%);pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CATS={rubberBelts:{label:"Rubber Belts",icon:"⚙️",opts:["V Belt","Timing","Poly V","Auto"]},rubberConveyors:{label:"Rubber Conveyors",icon:"🔄",opts:["EP","NN","Chevron","Steel"]},pvcConveyors:{label:"PVC Conveyors",icon:"📦",opts:["PVC","PU","Clids","Belts"]},puBelts:{label:"PU Belts",icon:"🔗",opts:["V Belt-Round","Flex","Sleeve","Rolls"]},rubberSheets:{label:"Rubber Sheets",icon:"📄",opts:["Rotocure","Press","Floor","Special"]}};
+const VSEC={classic:{label:"Classic",sizes:["Z","A","B","C","D"]},sp:{label:"SP Section",sizes:["SPZ","SPA","SPB","SPC"]},american:{label:"American",sizes:["3V","5V","8V"]}};
+const PMETH=["Mold","Press","Rotocure"],COMP=["NR/NR","NR/SBR","SBR/CR","EPDM"];
+const CONV={rubber:{label:"Rubber Conveyors",types:["EP","NN","Chevron","Steel"]},pvc:{label:"PVC Conveyors",types:["PVC","PU","Flat Belt"]}};
+const PUS={classic:{label:"Classic V-Belts",items:["Z","A","B","C"]},round:{label:"Round Belts",items:["Smooth","Rough","Reinforced","Rinf-Steel"]},timing:{label:"Timing Belts",items:["Sleeve","Metric","Flex","Backing"]},rolls:{label:"Rolls / Sleeves / Flex",items:["Metric","Inch","HTD","DD"]}};
+const STEPS=["Info","Prodotti","V-Belts","Dimensioni","Nastri","Valutazione"];
+const DB={K:'az_sv3',load(){try{return JSON.parse(localStorage.getItem(this.K))||[]}catch{return[]}},save(v){try{localStorage.setItem(this.K,JSON.stringify(v))}catch(e){}}};
+let S={visits:DB.load(),cur:null,step:0,view:'list'};
+function go(u){Object.assign(S,u);if(u.visits)DB.save(S.visits);render()}
+function gid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
+function nv(){return{id:gid(),supplierName:'',visitorName:'Ubaldo Torricelli',visitDate:new Date().toISOString().split('T')[0],supplierLocation:'',supplierAddress:'',googleMapsUrl:'',gpsLat:'',gpsLng:'',turnover:'',employees:'',dailyProduction:'',exportAreas:'',topCustomers:'',products:{},productionMethods:{},compounds:[],dimensions:{},conveyorDimensions:{},puDetails:{},overallRating:0,qualityNotes:'',notes:''}}
+function h(t,a,...ch){const el=document.createElement(t);if(a)Object.entries(a).forEach(([k,v])=>{if(k==='style'&&typeof v==='object')Object.assign(el.style,v);else if(k.startsWith('on'))el.addEventListener(k.slice(2).toLowerCase(),v);else if(k==='className')el.className=v;else if(k==='innerHTML')el.innerHTML=v;else el.setAttribute(k,v)});ch.flat(9).forEach(c=>{if(c==null||c===false)return;el.appendChild(typeof c==='string'||typeof c==='number'?document.createTextNode(c):c)});return el}
+function toast(m){const t=h('div',{style:{position:'fixed',top:'70px',left:'50%',transform:'translateX(-50%)',background:'var(--bg-elevated)',color:'var(--accent-light)',padding:'10px 20px',borderRadius:'12px',fontSize:'13px',fontWeight:'700',zIndex:'999',border:'1px solid var(--border)',boxShadow:'0 4px 20px rgba(0,0,0,.4)',fontFamily:'var(--font)',animation:'slideUp .3s ease'}},m);document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function ig(label,value,onChange,o={}){const g=h('div',{className:'input-group'});if(label)g.appendChild(h('label',{className:'input-label'},label));const inp=o.multiline?h('textarea',{className:'input-field',placeholder:o.placeholder||'',value:value||''}):h('input',{className:'input-field',type:'text',placeholder:o.placeholder||'',value:value||''});inp.addEventListener('input',e=>onChange(e.target.value));g.appendChild(inp);return g}
+function cg(items,sel,onChange){const g=h('div',{className:'check-grid'});items.forEach(item=>{const on=(sel||[]).includes(item);const lbl=h('label',{className:'check-item'+(on?' active':'')});const cb=h('input',{type:'checkbox'});cb.checked=on;cb.addEventListener('change',()=>{onChange(on?sel.filter(i=>i!==item):[...(sel||[]),item]);render()});lbl.appendChild(cb);lbl.appendChild(document.createTextNode(item));g.appendChild(lbl)});return g}
+function cd(title,icon,...ch){const c=h('div',{className:'card'}),t=h('div',{className:'card-title'});if(icon)t.appendChild(h('div',{className:'card-title-icon'},icon));t.appendChild(document.createTextNode(title));c.appendChild(t);ch.flat().filter(Boolean).forEach(x=>c.appendChild(x));return c}
+function dr(label,sizes,values,onChange){const r=h('div',{className:'dim-row'});r.appendChild(h('div',{className:'dim-label'},label));const row=h('div',{className:'dim-inputs'});sizes.forEach(s=>{const cell=h('div',{className:'dim-cell'});cell.appendChild(h('div',{className:'dim-cell-label'},s));const inp=h('input',{className:'dim-input',type:'text',placeholder:'—',value:(values||{})[s]||''});inp.addEventListener('change',e=>onChange({...(values||{}),[s]:e.target.value}));cell.appendChild(inp);row.appendChild(cell)});r.appendChild(row);return r}
+function mkH(){const hd=h('div',{className:'app-header'},h('div',{className:'logo'},h('div',{className:'logo-icon'},'AZ'),h('div',null,h('div',{className:'logo-text'},'Supplier Visit'),h('div',{className:'logo-sub'},'A Zeta Gomma S.p.A.'))));if(S.view==='list')hd.appendChild(h('button',{className:'btn btn-accent',onClick:()=>go({cur:nv(),step:0,view:'edit'})},'+','Nuova Visita'));else hd.appendChild(h('button',{className:'btn btn-ghost btn-sm',onClick:()=>{sav();go({view:'list'})}},'✕'));return hd}
+function mkS(){const bar=h('div',{className:'steps-bar'});STEPS.forEach((l,i)=>{bar.appendChild(h('button',{className:'step-pill '+(i===S.step?'active':i<S.step?'done':'pending'),onClick:()=>go({step:i})},(i<S.step?'✓ ':'')+l))});return bar}
+
+function s0(){const v=S.cur;function getGps(){if(!navigator.geolocation){alert('GPS non supportato');return}navigator.geolocation.getCurrentPosition(p=>{v.gpsLat=p.coords.latitude.toFixed(6);v.gpsLng=p.coords.longitude.toFixed(6);v.googleMapsUrl='https://www.google.com/maps?q='+v.gpsLat+','+v.gpsLng;render()},e=>alert('Posizione non disponibile: '+e.message),{enableHighAccuracy:true,timeout:10000})}
+function openMap(){let u='';if(v.gpsLat&&v.gpsLng)u='https://www.google.com/maps?q='+v.gpsLat+','+v.gpsLng;else if(v.googleMapsUrl)u=v.googleMapsUrl;else if(v.supplierAddress)u='https://www.google.com/maps/search/'+encodeURIComponent(v.supplierAddress);else if(v.supplierLocation)u='https://www.google.com/maps/search/'+encodeURIComponent(v.supplierLocation);if(u)window.open(u,'_blank')}
+function exCoords(url){let m=url.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);if(!m)m=url.match(/[?&]q=(-?\d+\.?\d*),(-?\d+\.?\d*)/);if(!m)m=url.match(/place\/[^/]+\/(-?\d+\.?\d*),(-?\d+\.?\d*)/);if(m){v.gpsLat=m[1];v.gpsLng=m[2]}}
+const hc=v.gpsLat&&v.gpsLng,lc=[];
+lc.push(ig('Indirizzo completo',v.supplierAddress,val=>v.supplierAddress=val,{placeholder:'Es: No.88 Huashan Road, Qingdao, China'}));
+lc.push(ig('Link Google Maps',v.googleMapsUrl,val=>{v.googleMapsUrl=val;exCoords(val)},{placeholder:'Incolla qui il link da Google Maps'}));
+if(hc)lc.push(h('div',{className:'gps-badge'},h('span',{className:'gps-dot'}),'GPS: '+v.gpsLat+', '+v.gpsLng));
+const btns=h('div',{className:'loc-btns'});btns.appendChild(h('button',{className:'loc-btn maps',onClick:getGps},'📍',' Rileva posizione'));
+if(hc||v.googleMapsUrl||v.supplierAddress||v.supplierLocation)btns.appendChild(h('button',{className:'loc-btn',onClick:openMap},'🗺️',' Apri Maps'));
+lc.push(btns);
+if(hc)lc.push(h('div',{className:'loc-preview'},h('iframe',{src:'https://maps.google.com/maps?q='+v.gpsLat+','+v.gpsLng+'&z=15&output=embed',loading:'lazy',allowfullscreen:''})));
+return h('div',null,cd('Informazioni Generali','📋',h('div',{className:'input-grid'},ig('Nome Fornitore *',v.supplierName,val=>v.supplierName=val,{placeholder:'Es: Sihai Rubber'}),ig('Sede / Città',v.supplierLocation,val=>v.supplierLocation=val,{placeholder:'Es: Qingdao, China'}),ig('Data Visita',v.visitDate,val=>v.visitDate=val,{placeholder:'YYYY-MM-DD'}),ig('Visitatore',v.visitorName,val=>v.visitorName=val))),cd('Posizione','📍',...lc),cd('Dati Aziendali','🏭',h('div',{className:'input-grid'},ig('Fatturato (USD)',v.turnover,val=>v.turnover=val,{placeholder:'Es: 50M'}),ig('Dipendenti',v.employees,val=>v.employees=val,{placeholder:'Es: 500'}),ig('Produzione giorn.',v.dailyProduction,val=>v.dailyProduction=val,{placeholder:'Cinghie (unità) o Nastri (m²)'}),ig('Aree export',v.exportAreas,val=>v.exportAreas=val,{placeholder:'Es: Europa, Middle East'})),ig('Top Clienti',v.topCustomers,val=>v.topCustomers=val,{placeholder:'Es: Goodyear, Gates, Bando...'})))}
+
+function s1(){const v=S.cur;return h('div',null,...Object.entries(CATS).map(([k,c])=>cd(c.label,c.icon,cg(c.opts,v.products[k]||[],sel=>{v.products[k]=sel}))))}
+
+function s2(){const v=S.cur;const cards=Object.entries(VSEC).map(([sk,sec])=>cd('V-Belts '+sec.label,'⚙️',...PMETH.map(m=>h('div',{style:{marginBottom:'14px'}},h('div',{className:'section-label'},'Made by '+m),cg(sec.sizes,v.productionMethods?.[sk]?.[m]||[],sel=>{if(!v.productionMethods[sk])v.productionMethods[sk]={};v.productionMethods[sk][m]=sel})))));cards.push(cd('Rubber Compound','🧪',cg(COMP,v.compounds||[],sel=>{v.compounds=sel})));return h('div',null,...cards)}
+
+function s3(){const v=S.cur;return h('div',null,...Object.entries(VSEC).map(([sk,sec])=>cd('Dimensioni '+sec.label,'📐',dr('Max Length (mm)',sec.sizes,v.dimensions?.[sk]?.maxLength,vals=>{if(!v.dimensions[sk])v.dimensions[sk]={};v.dimensions[sk].maxLength=vals}),dr('Tolerance (mm)',sec.sizes,v.dimensions?.[sk]?.tolerance,vals=>{if(!v.dimensions[sk])v.dimensions[sk]={};v.dimensions[sk].tolerance=vals}),ig('Int. Specification',v.dimensions?.[sk]?.intSpec||'',val=>{if(!v.dimensions[sk])v.dimensions[sk]={};v.dimensions[sk].intSpec=val},{placeholder:'ISO, DIN, RMA...'}))))}
+
+function s4(){const v=S.cur;return h('div',null,cd('Conveyor Belts','🔄',...Object.entries(CONV).map(([ck,cv])=>h('div',{style:{marginBottom:'18px'}},h('div',{className:'section-label'},cv.label),dr('Max Width Rotocure (MT)',cv.types,v.conveyorDimensions?.[ck]?.rotocure,vals=>{if(!v.conveyorDimensions[ck])v.conveyorDimensions[ck]={};v.conveyorDimensions[ck].rotocure=vals}),ck==='rubber'?dr('Max Width Press (MT)',cv.types,v.conveyorDimensions?.[ck]?.press,vals=>{if(!v.conveyorDimensions[ck])v.conveyorDimensions[ck]={};v.conveyorDimensions[ck].press=vals}):null))),cd('PU Belts','🔗',...Object.entries(PUS).map(([pk,sec])=>h('div',{style:{marginBottom:'14px'}},h('div',{className:'section-label'},sec.label),cg(sec.items,v.puDetails?.[pk]||[],sel=>{v.puDetails[pk]=sel})))))}
+
+function s5(){const v=S.cur;const stars=h('div',{style:{display:'flex',gap:'8px',marginBottom:'20px'}});for(let i=1;i<=5;i++)stars.appendChild(h('button',{className:'rating-btn '+(i<=(v.overallRating||0)?'active':'inactive'),onClick:()=>{v.overallRating=i;render()}},'★'));return h('div',null,cd('Valutazione','⭐',h('div',null,h('div',{className:'input-label',style:{marginBottom:'10px'}},'RATING'),stars),ig('Note qualità',v.qualityNotes||'',val=>v.qualityNotes=val,{placeholder:'Qualità prodotto, processi, stabilimento...',multiline:true})),cd('Note Generali','📝',ig(null,v.notes||'',val=>v.notes=val,{placeholder:'Impressioni, follow-up, azioni...',multiline:true})))}
+
+function mkN(){const f=h('div',{className:'nav-footer'});f.appendChild(h('button',{className:'btn btn-ghost',onClick:()=>{if(S.step>0)go({step:S.step-1});else{sav();go({view:'list'})}}},S.step>0?'← Prec.':'← Lista'));const r=h('div',{style:{display:'flex',gap:'8px'}});r.appendChild(h('button',{className:'btn btn-surface btn-sm',onClick:()=>{sav();toast('✓ Salvato')}},'💾'));if(S.step<STEPS.length-1)r.appendChild(h('button',{className:'btn btn-accent',onClick:()=>go({step:S.step+1})},'Succ. →'));else r.appendChild(h('button',{className:'btn btn-accent',onClick:()=>{sav();go({view:'report'})}},'📄 Report'));f.appendChild(r);return f}
+function sav(){if(!S.cur)return;const i=S.visits.findIndex(x=>x.id===S.cur.id);if(i>=0)S.visits[i]={...S.cur};else S.visits.push({...S.cur});DB.save(S.visits)}
+
+function mkL(){if(S.visits.length===0)return h('div',{className:'empty'},h('div',{className:'empty-icon'},'🏭'),h('div',{className:'empty-title'},'Nessuna visita registrata'),h('div',{className:'empty-sub'},'Clicca "Nuova Visita" per iniziare'));
+const list=h('div',null,h('div',{style:{fontSize:'22px',fontWeight:'800',letterSpacing:'-.5px',marginBottom:'16px'}},'Le tue visite ',h('span',{style:{color:'var(--text-muted)',fontSize:'16px'}},'('+S.visits.length+')')));
+S.visits.slice().reverse().forEach(v=>{const st=v.overallRating?'★'.repeat(v.overallRating):'';const pin=(v.gpsLat&&v.gpsLng)?'📍 ':'';list.appendChild(h('div',{className:'visit-card'},h('div',{className:'visit-name'},v.supplierName||'Senza nome'),h('div',{className:'visit-meta'},[v.visitDate,pin+(v.supplierLocation||''),st].filter(Boolean).join(' · ')),h('div',{className:'visit-actions'},h('button',{className:'btn btn-surface btn-sm',onClick:()=>go({cur:{...v},step:0,view:'edit'})},'✏️ Modifica'),h('button',{className:'btn btn-accent btn-sm',onClick:()=>go({cur:{...v},view:'report'})},'📄 Report'),h('button',{className:'btn btn-danger btn-sm',onClick:()=>{if(confirm('Eliminare?'))go({visits:S.visits.filter(x=>x.id!==v.id)})}},'🗑️'))))});return list}
+
+function mkR(){const v=S.cur,r=h('div',{className:'report'});
+const acts=h('div',{className:'no-print',style:{display:'flex',gap:'8px',marginBottom:'20px',flexWrap:'wrap'}});
+acts.appendChild(h('button',{className:'btn btn-ghost btn-sm',onClick:()=>go({view:'list'})},'← Lista'));
+acts.appendChild(h('button',{className:'btn btn-accent btn-sm',onClick:()=>window.print()},'🖨️ Stampa / PDF'));
+acts.appendChild(h('button',{className:'btn btn-outline btn-sm',onClick:()=>{navigator.clipboard.writeText(txtR(v)).then(()=>toast('📋 Copiato!'))}},'📋 Copia'));
+acts.appendChild(h('button',{className:'btn btn-surface btn-sm',onClick:()=>go({view:'edit',step:0})},'✏️ Modifica'));
+r.appendChild(acts);
+r.appendChild(h('div',{className:'report-header'},h('div',null,h('div',{style:{fontSize:'18px',fontWeight:'800',color:'var(--accent)'}},'A Zeta Gomma ',h('span',{style:{fontSize:'13px',fontWeight:'500',color:'var(--text-muted)'}},'S.p.A.')),h('div',{style:{fontSize:'11px',color:'var(--text-muted)',marginTop:'4px'}},'Via Radici in Piano 449/1 — 41049 Sassuolo (MO)')),h('div',{style:{textAlign:'right'}},h('div',{style:{fontSize:'11px',fontWeight:'700',color:'var(--text-muted)',textTransform:'uppercase',letterSpacing:'.5px'}},'Visit Report'),h('div',{style:{fontSize:'14px',fontWeight:'700',color:'var(--text-primary)',marginTop:'2px'}},v.visitDate))));
+r.appendChild(h('h1',null,v.supplierName||'Unnamed Supplier'));
+const grid=h('div',{className:'report-grid'});
+[['Visitor',v.visitorName],['Location',v.supplierLocation],['Turnover (USD)',v.turnover],['Employees',v.employees],['Daily Production',v.dailyProduction],['Export Areas',v.exportAreas]].forEach(([l,val])=>{if(val)grid.appendChild(h('div',{className:'report-item'},h('div',{className:'report-item-label'},l),h('div',{className:'report-item-value'},val)))});
+r.appendChild(grid);
+if(v.supplierAddress||(v.gpsLat&&v.gpsLng)||v.googleMapsUrl){const loc=h('div',{style:{margin:'16px 0'}});if(v.supplierAddress)loc.appendChild(h('div',{className:'report-item',style:{marginBottom:'10px'}},h('div',{className:'report-item-label'},'Address'),h('div',{className:'report-item-value'},v.supplierAddress)));const mu=v.gpsLat&&v.gpsLng?'https://www.google.com/maps?q='+v.gpsLat+','+v.gpsLng:v.googleMapsUrl;if(mu){const mb=h('div',{className:'no-print',style:{display:'flex',gap:'8px',alignItems:'center',marginBottom:'10px'}});mb.appendChild(h('a',{href:mu,target:'_blank',className:'loc-btn maps',style:{textDecoration:'none'}},'📍 Apri in Google Maps'));if(v.gpsLat&&v.gpsLng)mb.appendChild(h('span',{style:{fontSize:'11px',color:'var(--text-muted)'}},v.gpsLat+', '+v.gpsLng));loc.appendChild(mb)}if(v.gpsLat&&v.gpsLng)loc.appendChild(h('div',{className:'loc-preview'},h('iframe',{src:'https://maps.google.com/maps?q='+v.gpsLat+','+v.gpsLng+'&z=15&output=embed',loading:'lazy',allowfullscreen:''})));r.appendChild(loc)}
+if(v.topCustomers)r.appendChild(h('div',{className:'report-item',style:{marginBottom:'16px'}},h('div',{className:'report-item-label'},'Top Customers'),h('div',{className:'report-item-value'},v.topCustomers)));
+const hp=Object.values(v.products||{}).some(a=>a&&a.length>0);
+if(hp){r.appendChild(h('h2',null,'Product Range'));const pg=h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}});Object.entries(CATS).forEach(([k,cat])=>{const sel=v.products?.[k]||[];if(sel.length)pg.appendChild(h('div',null,h('div',{style:{fontSize:'12px',fontWeight:'700',color:'var(--text-secondary)',marginBottom:'6px'}},cat.icon+' '+cat.label),h('div',null,...sel.map(s=>h('span',{className:'tag'},s)))))});r.appendChild(pg)}
+if(v.compounds?.length){r.appendChild(h('h2',null,'Compounds'));r.appendChild(h('div',null,...v.compounds.map(c=>h('span',{className:'tag'},c))))}
+if(v.overallRating){r.appendChild(h('h2',null,'Assessment'));const st=h('div',{style:{fontSize:'24px',letterSpacing:'2px'}});for(let i=1;i<=5;i++)st.appendChild(h('span',{style:{color:i<=v.overallRating?'var(--accent)':'var(--text-muted)'}},'\u2605'));r.appendChild(st)}
+if(v.qualityNotes)r.appendChild(h('div',{style:{marginTop:'10px',fontSize:'14px',lineHeight:'1.6',color:'var(--text-secondary)'}},v.qualityNotes));
+if(v.notes)r.appendChild(h('div',{className:'notes-box'},h('div',{style:{fontSize:'11px',fontWeight:'700',color:'var(--accent)',marginBottom:'6px',textTransform:'uppercase',letterSpacing:'.5px'}},'General Notes'),h('div',{style:{fontSize:'14px',lineHeight:'1.7',color:'var(--text-secondary)',whiteSpace:'pre-wrap'}},v.notes)));
+r.appendChild(h('div',{style:{marginTop:'40px',paddingTop:'14px',borderTop:'1px solid var(--border)',fontSize:'10px',color:'var(--text-muted)',textAlign:'center'}},'A Zeta Gomma S.p.A. — Supplier Visit Report — Confidential'));return r}
+
+function txtR(v){let t='SUPPLIER VISIT REPORT\n'+'='.repeat(50)+'\n\n';t+='Supplier: '+v.supplierName+'\nDate: '+v.visitDate+'\nVisitor: '+v.visitorName+'\nLocation: '+(v.supplierLocation||'N/A')+'\n';if(v.supplierAddress)t+='Address: '+v.supplierAddress+'\n';if(v.gpsLat&&v.gpsLng)t+='GPS: '+v.gpsLat+', '+v.gpsLng+'\nMaps: https://www.google.com/maps?q='+v.gpsLat+','+v.gpsLng+'\n';else if(v.googleMapsUrl)t+='Maps: '+v.googleMapsUrl+'\n';t+='\nTurnover: '+(v.turnover||'N/A')+'\nEmployees: '+(v.employees||'N/A')+'\nDaily Prod: '+(v.dailyProduction||'N/A')+'\nExport: '+(v.exportAreas||'N/A')+'\nTop Clients: '+(v.topCustomers||'N/A')+'\n\nPRODUCTS\n'+'-'.repeat(30)+'\n';Object.entries(CATS).forEach(([k,c])=>{const sel=v.products?.[k]||[];if(sel.length)t+=c.label+': '+sel.join(', ')+'\n'});if(v.compounds?.length)t+='\nCompounds: '+v.compounds.join(', ')+'\n';if(v.overallRating)t+='\nRating: '+'\u2605'.repeat(v.overallRating)+'\u2606'.repeat(5-v.overallRating)+'\n';if(v.qualityNotes)t+='Quality: '+v.qualityNotes+'\n';if(v.notes)t+='\nNotes: '+v.notes+'\n';t+='\n---\nA Zeta Gomma S.p.A. — Confidential';return t}
+
+function render(){const app=document.getElementById('app');app.innerHTML='';app.appendChild(mkH());const c=h('div',{className:'content'});if(S.view==='list')c.appendChild(mkL());if(S.view==='edit'&&S.cur){c.appendChild(mkS());c.appendChild([s0,s1,s2,s3,s4,s5][S.step]());app.appendChild(c);app.appendChild(mkN());return}if(S.view==='report'&&S.cur)c.appendChild(mkR());app.appendChild(c)}
+render();
+</script>
+</body>
+</html>
